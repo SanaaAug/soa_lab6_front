@@ -49,6 +49,13 @@
           </div>
 
           <form v-if="editing" @submit.prevent="saveProfile">
+            <div class="col-12 mb-3">
+              <label class="form-label">Профайл зураг</label>
+              <input type="file" class="form-control" @change="onFileChange" accept="image/*" />
+            </div>
+            <div v-if="form.photoUrl" class="mb-3 text-center">
+              <img :src="form.photoUrl" alt="Профайл зураг" style="max-width: 120px; border-radius: 50%;" />
+            </div>
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label class="form-label">Нэр *</label>
@@ -102,7 +109,8 @@ const form = reactive({
     email: '',
     phone: '',
     address: '',
-    bio: ''
+    bio: '',
+    photoUrl: ''
 })
 
 const API_URL = 'https://urchin-app-yoq22.ondigitalocean.app/api/users'
@@ -130,6 +138,47 @@ async function loadProfile() {
         loading.value = false
     }
 }
+
+const file = ref(null)
+const FILE_MANAGER_UPLOAD_URL = "https://file-manager.example.com/upload" // your backend url
+
+function onFileChange(event) {
+  const selected = event.target.files[0]
+  if (selected) {
+    file.value = selected
+    uploadProfilePic()
+  }
+}
+
+async function uploadProfilePic() {
+  if (!file.value) return
+  const formData = new FormData()
+  formData.append("file", file.value)
+  try {
+    loading.value = true
+    error.value = ''
+    success.value = ''
+    const response = await fetch(FILE_MANAGER_UPLOAD_URL, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${auth.token}` // SOAP token passed here!
+      },
+      body: formData
+    })
+    const result = await response.json()
+    if (result.url) {
+      form.photoUrl = result.url // Save it for profile DB!
+      success.value = "Зураг амжилттай илгээгдлээ."
+    } else {
+      error.value = result.message || "Зураг илгээхэд алдаа гарсан."
+    }
+  } catch (e) {
+    error.value = "Файл илгээхэд системд алдаа гарлаа."
+  } finally {
+    loading.value = false
+  }
+}
+
 
 function startEdit() {
     if (hasProfile.value) {
