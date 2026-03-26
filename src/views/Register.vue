@@ -70,7 +70,7 @@ async function register() {
     </soapenv:Body>
 </soapenv:Envelope>`
 
-        const response = await fetch('http://localhost:8080/ws', {
+        const response = await fetch('https://king-prawn-app-m3dub.ondigitalocean.app/ws', {
             method: 'POST',
             headers: {
                 'Content-Type': 'text/xml'

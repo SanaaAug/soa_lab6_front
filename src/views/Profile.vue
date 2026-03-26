@@ -105,7 +105,7 @@ const form = reactive({
     bio: ''
 })
 
-const API_URL = 'http://localhost:8081/api/users'
+const API_URL = 'https://urchin-app-yoq22.ondigitalocean.app/api/users'
 
 async function loadProfile() {
     loading.value = true
