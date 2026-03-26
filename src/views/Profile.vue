@@ -140,7 +140,7 @@ async function loadProfile() {
 }
 
 const file = ref(null)
-const FILE_MANAGER_UPLOAD_URL = "https://file-manager.example.com/upload" // your backend url
+const FILE_MANAGER_UPLOAD_URL = "https://urchin-app-yoq22.ondigitalocean.app/upload"
 
 function onFileChange(event) {
   const selected = event.target.files[0]
